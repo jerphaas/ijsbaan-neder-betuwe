@@ -1,5 +1,9 @@
 # Website publiceren via SRV01 en DirectAdmin
 
+## DirectAdmin via HTTPS op PC-JERPHAAS (12 december 2026)
+
+Gebruik voor de bestaande bestandsbeheerroute `https://www.ijsbaannederbetuwe.nl:2222/` via de lokale WARP-proxy. Certificaatcontrole, de bestaande accountlogin en de gedocumenteerde `path`-parameter werkten voor de controle van de vijf publieke websitebestanden en het versiebewijs. Alle zes kwamen exact overeen met de voorafgaande publicatie. Gebruik de HTTPS-host ook voor de private reservekopieën en de multipart-upload. De onderstaande HTTP-verwijzingen beschrijven de eerdere route.
+
 ## Hergebruik via lokale WARP-proxy (geverifieerd 12 november 2026)
 
 De correctie van de openingstijden is gepubliceerd als commit

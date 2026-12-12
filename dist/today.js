@@ -12,8 +12,10 @@
     notice.hidden = !current;
     if (!current) return;
     const date = notice.querySelector('[data-today-date]');
-    date.dateTime = current.iso;
-    date.textContent = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(current.iso + 'T12:00:00Z'));
+    if (date) {
+      date.dateTime = current.iso;
+      date.textContent = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(current.iso + 'T12:00:00Z'));
+    }
     notice.querySelector('[data-today-text]').textContent = current.text;
     const note = notice.querySelector('[data-today-note]');
     note.textContent = current.reason || current.note;
