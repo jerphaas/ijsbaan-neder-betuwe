@@ -7,10 +7,10 @@ window.IJSBAAN = {
       place: 'Opheusden',
       season: '2026 / 2027',
       start: '2026-12-11',
-      end: null,
+      end: '2027-01-02',
       openingHours: {
         status: 'confirmed',
-        through: '2027-01-03',
+        through: '2027-01-02',
         closedWeekdays: [0],
         closedDates: {
           '2026-12-25': 'Eerste kerstdag',
