@@ -13,6 +13,8 @@ a.partner-tile:hover{transform:translateY(-3px);box-shadow:0 7px 18px #23483612}
 .partner-logo{display:flex;align-items:center;justify-content:center;width:100%;height:65px}
 .partner-logo img{display:block;width:100%;height:100%;object-fit:contain;max-width:200px}
 .partner-name{font-size:11px;line-height:1.3;font-weight:550;overflow-wrap:anywhere}
+/* Sterk vraagt alleen het logo te tonen. De link en alt-tekst behouden de bedrijfsnaam. */
+.partner-tile:is([href="https://www.sterkelektrotechniek.nl"],[href="https://www.sterkelektrotechniek.nl/"]) .partner-name{display:none}
 .partner-wordmark{font-family:var(--heading);font-weight:750;font-size:18px;line-height:1.25;letter-spacing:-.025em;padding:12px 1px;overflow-wrap:anywhere}
 .partner-description{font-size:11px;line-height:1.5;color:#627166}
 .partner-main-list .partner-tile{padding:8px 13px;background:transparent}
