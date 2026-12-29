@@ -144,7 +144,7 @@ ${days.map(scheduleRow).join('\n')}
     <p class="credit">Een initiatief in samenwerking met Stichting Evenementen Opheusden en Ondernemers Vereniging Opheusden.</p>`, `
   <script defer src="edition.js"></script>
   <script defer src="opening-hours.js"></script>
-  <script defer src="today.js"></script>`);
+  <script defer src="today.js" blocking="render"></script>`);
 
   watch.html = layout({
     url:videoUrl, title:`Video van ${rink} in de kerstvakantie 2026 | SRC TV`,
