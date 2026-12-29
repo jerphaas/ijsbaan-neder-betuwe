@@ -7,6 +7,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'dist/assets'
 SPECS = {
+    'jaarwisseling': ('png', [1280], None, 75),
     'logo-ijsbaan': ('jpg', [480], None, 90),
     'schaatsplezier': ('jpg', [660, 1100], '100vw', 84),
     'samen-op-het-ijs': ('jpg', [640, 1280], '(max-width: 640px) 90vw, 50vw', 84),
@@ -36,7 +37,9 @@ def main():
     html = page.read_text(encoding='utf-8')
     original_total = delivery_total = 0
     for stem, (extension, widths, sizes, quality) in SPECS.items():
-        source = ASSETS / f'{stem}.{extension}'
+        source = ROOT / 'source-assets' / f'{stem}.{extension}'
+        if not source.exists():
+            source = ASSETS / f'{stem}.{extension}'
         variants = []
         with Image.open(source) as original:
             original = ImageOps.exif_transpose(original)

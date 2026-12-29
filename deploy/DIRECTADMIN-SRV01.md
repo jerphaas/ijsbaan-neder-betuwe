@@ -1,5 +1,11 @@
 # Website publiceren via SRV01 en DirectAdmin
 
+## Rechtstreekse HTTPS-verbinding vanaf PC-JERPHAAS (29 december 2026)
+
+De WARP-proxy werkte voor de publieke site maar weigerde de verbinding met poort 2222. Rechtstreeks via HTTPS met normale certificaatcontrole werkte `https://www.ijsbaannederbetuwe.nl:2222/` wel. De bestaande aanmelding via `scripts/hosting.py::ftp_password()` en `.deploy/ftp-login.dpapi` gaf bij de leescontrole exact de zes verwachte bestanden en het versiebewijs van commit `6dcd3b4`. Gebruik bij dezelfde fout `curl.exe --noproxy "*"` per verzoek voor deze domeinen. Laat WARP, de browserinstellingen en DNS ongemoeid.
+
+Het hoofddomein, www en de ftp-alias wezen nu naar `213.154.231.201`. De historische host `vserver99.axc.eu` wees nog naar een ander adres. Controleer bij publicatie het actuele domein, TLS, de versie en de bronbestanden. Zet geen historisch IP-adres vast en gebruik geen HTTP voor de aanmelding.
+
 ## DirectAdmin via HTTPS op PC-JERPHAAS (12 december 2026)
 
 Gebruik voor de bestaande bestandsbeheerroute `https://www.ijsbaannederbetuwe.nl:2222/` via de lokale WARP-proxy. Certificaatcontrole, de bestaande accountlogin en de gedocumenteerde `path`-parameter werkten voor de controle van de vijf publieke websitebestanden en het versiebewijs. Alle zes kwamen exact overeen met de voorafgaande publicatie. Gebruik de HTTPS-host ook voor de private reservekopieën en de multipart-upload. De onderstaande HTTP-verwijzingen beschrijven de eerdere route.

@@ -63,17 +63,22 @@ test('mounted notice stays hidden before opening, then refreshes across midnight
   let now = '2026-12-10T22:59:59Z';
   const text = {}, note = {}, date = {};
   const notice = { hidden:true, querySelector:s => s === '[data-today-text]' ? text : s === '[data-today-date]' ? date : note };
+  const party = {hidden:true, querySelector:() => ({dateTime:'2027-01-01T02:00:00+01:00'})};
   let interval, visibility;
-  const document = { hidden:false, querySelector:() => notice, addEventListener:(event,fn) => { if(event==='visibilitychange') visibility=fn; } };
-  const window = {...context.window,IJSBAAN_HOURS:{today:e=>hours.today(e,new Date(now))}};
-  vm.runInNewContext(fs.readFileSync(new URL('../dist/today.js',import.meta.url),'utf8'),{window,document,setInterval:fn=>{interval=fn;}});
+  const document = { hidden:false, querySelector:s => s === '[data-new-year]' ? party : notice, addEventListener:(event,fn) => { if(event==='visibilitychange') visibility=fn; } };
+  class Clock extends Date { constructor(...args) { super(...(args.length ? args : [now])); } }
+  const window = context.window;
+  vm.runInNewContext(fs.readFileSync(new URL('../dist/today.js',import.meta.url),'utf8'),{window,document,Date:Clock,setInterval:fn=>{interval=fn;}});
   assert.equal(notice.hidden,true);
   now='2026-12-10T23:00:00Z'; interval();
   assert.equal(date.textContent, 'vrijdag 11 december'); assert.equal(date.dateTime, '2026-12-11');
   assert.equal(notice.hidden,false); assert.match(text.textContent,/19\.00 tot 22\.00/);
   now='2026-12-24T23:00:00Z'; visibility();
   assert.equal(text.textContent,'Vandaag is de ijsbaan gesloten.'); assert.equal(note.textContent,'Eerste kerstdag');
+  now='2026-12-29T15:00:00Z'; visibility(); assert.equal(party.hidden,false);
   now='2026-12-31T23:00:00Z'; interval(); assert.match(text.textContent,/nog open tot 02\.00/);
+  assert.equal(party.hidden,false);
   now='2027-01-01T01:00:00Z'; interval(); assert.match(text.textContent,/sinds 02\.00 uur gesloten/);
+  assert.equal(party.hidden,true);
   now='2027-01-02T23:00:00Z'; interval(); assert.equal(notice.hidden,true);
 });

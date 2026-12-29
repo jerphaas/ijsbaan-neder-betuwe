@@ -6,6 +6,33 @@
 .today-opening small[hidden]{display:none}
 .today-opening a{flex-shrink:0;font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 .today-opening a span{margin-left:8px}
+.winter-welcome{position:relative;isolation:isolate;overflow:hidden;background:#032a24;color:#fff}
+.new-year-art{position:absolute;z-index:-1;inset:0 0 0 auto;width:77%;height:100%;object-fit:cover;object-position:72% 31%;mask-image:linear-gradient(90deg,transparent,#0006 16%,#000 38%)}
+.new-year .container{padding-top:clamp(30px,3.8vw,72px)}
+.new-year-place{display:flex;gap:10px;align-items:center;font-size:clamp(11px,1vw,15px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd29b}
+.new-year-place .icon{width:1.5em;height:1.5em}
+.new-year h2{margin:clamp(12px,1.3vw,24px) 0 0;font:800 clamp(30px,3.8vw,66px)/1.08 var(--heading);letter-spacing:-.05em}
+.new-year h2 em{display:block;width:fit-content;color:#ffbd75;font-size:1.22em;letter-spacing:-.045em;line-height:1.1;rotate:-2deg}
+.new-year-hours{display:flex;align-items:center;gap:.8em;margin:clamp(15px,1.8vw,30px) 0 0;font-size:clamp(15px,1.45vw,23px);line-height:1.4;font-weight:600}
+.new-year-hours strong{font:800 1.24em/1.2 var(--heading);letter-spacing:-.035em;margin-left:.1em}
+.new-year-hours [aria-hidden]{color:var(--peach);font-size:1.5em;line-height:1}
+.new-year:not([hidden])+.skate-rental{width:calc(100% - 112px);max-width:1320px;margin:clamp(14px,1.5vw,25px) auto 0;padding:0 0 clamp(30px,3.8vw,72px);background:none;justify-content:flex-start;gap:10px}
+.new-year:not([hidden])+.skate-rental p{font-size:clamp(14px,1.2vw,19px)}
+.new-year:not([hidden])+.skate-rental strong{font-size:1.08em}
+@media(min-width:1650px){.new-year-art{width:1270px;right:calc(50% - 825px);mask-image:linear-gradient(90deg,transparent,#000 38%,#000 90%,transparent)}}
+@media(max-width:1180px){.new-year:not([hidden])+.skate-rental{width:calc(100% - 80px)}}
+@media(max-width:950px){.new-year:not([hidden])+.skate-rental{width:calc(100% - 56px)}.new-year:not([hidden])+.skate-rental strong{display:block}}
+@media(max-width:720px){
+  .new-year-art{position:static;width:100%;height:min(58vw,300px);object-position:94% center;mask-image:linear-gradient(#000 76%,transparent)}
+  .new-year .container{padding-top:0;text-align:center}
+  .new-year-place,.new-year-hours,.new-year:not([hidden])+.skate-rental{justify-content:center}
+  .new-year h2{font-size:clamp(28px,8.4vw,44px);margin-top:8px}
+  .new-year h2 em{margin:auto;font-size:1.12em}
+  .new-year-hours{gap:.65em;font-size:clamp(14px,4.2vw,19px)}
+  .new-year:not([hidden])+.skate-rental{padding-bottom:20px;margin-top:12px;width:calc(100% - 32px)}
+}
+@media print{.new-year-art{display:none}.winter-welcome,.new-year h2 em,.new-year-place,.skate-rental,.skate-rental strong{background:none;color:var(--ink)}}
+
 .skate-rental{display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 20px;background:var(--green-deep);color:#fff}
 .skate-rental .icon{width:26px;height:26px;color:var(--peach);rotate:-12deg}
 .skate-rental p{margin:0;font-size:16px;line-height:1.4}

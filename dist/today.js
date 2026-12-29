@@ -3,9 +3,13 @@
   const notice = document.querySelector('[data-today-opening]');
   const edition = window.IJSBAAN.editions.find(item => item.id === window.IJSBAAN.activeEdition);
   if (!notice || !window.IJSBAAN_HOURS) return;
+  const party = document.querySelector('[data-new-year]');
+  const nightEnd = party && Date.parse(party.querySelector('[data-night-end]').dateTime);
   let displayedKey;
   function refresh() {
-    const current = window.IJSBAAN_HOURS.today(edition);
+    const now = new Date();
+    const current = window.IJSBAAN_HOURS.today(edition, now);
+    if (party) party.hidden = !current || now >= nightEnd;
     const key = current ? `${current.iso}|${current.text}` : '';
     if (key === displayedKey) return;
     displayedKey = key;
