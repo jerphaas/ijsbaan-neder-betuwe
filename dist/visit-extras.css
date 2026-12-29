@@ -58,3 +58,23 @@
 .rink-program dd{margin:0}
 .rink-program a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.rink-program dl{display:block}.rink-program dt:not(:first-child){margin-top:14px}}
+
+/* The existing winter photo doubles as the film cover. */
+.rink-film{min-width:0;scroll-margin-top:24px;padding-bottom:12px}
+.film-player{position:relative}
+.film-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent,#082d2440 50%,transparent)}
+.film-play>span{display:flex;align-items:center;gap:12px;border-radius:32px;background:var(--green-deep);color:#fff;padding:15px 22px;box-shadow:0 4px 20px #04231f44;font-size:16px;font-weight:700}
+.film-play:hover>span,.film-play:focus-visible>span{background:var(--green)}
+.film-play:focus-visible{outline-offset:-4px}
+.film-play .icon{fill:var(--peach);stroke:var(--peach)}
+.film-play small{font-weight:500;color:var(--peach)}
+.rink-film figcaption{position:static;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:12px 4px 0;font:600 14px/1.5 var(--font);letter-spacing:normal}
+.rink-film figcaption a{display:inline-flex;gap:4px;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.rink-film figcaption .icon{width:16px;height:16px}
+.rink-film.film-active{rotate:0deg}
+.film-active::before,.film-active .photo-note,.film-active .photo-buddy{display:none}
+.film-player iframe{border:0;display:block;width:100%;aspect-ratio:16/9;min-height:200px;background:#000}
+@media(max-width:950px){
+  .film-play>span{font-size:14px;padding:13px 15px;gap:8px}
+  .rink-film figcaption{font-size:12px;margin:9px 1px 0}
+}

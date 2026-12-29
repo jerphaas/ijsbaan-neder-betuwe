@@ -54,6 +54,23 @@
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !mobileNav.hidden) { closeMenu(); menuButton.focus(); } });
   matchMedia('(min-width: 951px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 
+  // Keep the local photo until a visitor chooses to load YouTube.
+  const film = document.getElementById('video');
+  film?.querySelector('.film-play')?.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    const videoId = new URL(event.currentTarget.href).searchParams.get('v');
+    const player = document.createElement('iframe');
+    player.title = 'SRC TV – Schaatsen in Opheusden, 28 december 2026';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
+    film.classList.add('film-active');
+    film.querySelector('.film-player').replaceChildren(player);
+    player.focus({ preventScroll: true });
+  });
+
   document.getElementById('calendar-download').addEventListener('click', () => {
     if (!edition.start) return;
     const nextDay = new Date(`${edition.end || edition.start}T12:00:00Z`); nextDay.setUTCDate(nextDay.getUTCDate() + 1);
