@@ -23,7 +23,7 @@ window.IJSBAAN = {
         specialDates: {
           '2026-12-11': { times: ['19:00', '22:00'], note: 'Openingsavond · zonder entree' },
           '2026-12-24': { times: ['10:00', '16:00'] },
-          '2026-12-31': { times: ['10:00', '16:00'] },
+          '2026-12-31': { times: ['10:00', '16:00'], overnight: ['22:00', '02:00'], note: 'Oud en Nieuw' },
           '2027-01-02': { times: ['10:00', '14:00'] }
         },
         schoolDay: ['15:00', '20:00'],

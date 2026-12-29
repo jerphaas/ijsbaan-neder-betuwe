@@ -18,7 +18,7 @@ const start = new Intl.DateTimeFormat('nl-NL', {day:'numeric', month:'long', yea
 const title = `${brand} | Schaatsen in ${edition.place} ${season}`;
 const end = edition.end && new Intl.DateTimeFormat('nl-NL', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(`${edition.end}T12:00:00Z`));
 const period = end ? `van ${start} tot en met ${end}` : `vanaf ${start}`;
-const description = `Schaatsen in ${edition.place} ${period}. Bekijk de openingstijden van vandaag, het programma en de informatie over schaatsmunten bij ${brand}.`;
+const description = `Schaatsen in ${edition.place} ${period}. Met een schaatsmunt van € 5 leen je gratis schaatsen. Bekijk de openingstijden en het programma.`;
 const esc = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const image = `${base}assets/schaatsplezier.jpg`;
 const imageAlt = 'Kinderen met mutsen en handschoenen schaatsen samen op het ijs.';

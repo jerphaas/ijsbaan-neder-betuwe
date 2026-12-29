@@ -3,12 +3,12 @@
   const notice = document.querySelector('[data-today-opening]');
   const edition = window.IJSBAAN.editions.find(item => item.id === window.IJSBAAN.activeEdition);
   if (!notice || !window.IJSBAAN_HOURS) return;
-  let displayedDate;
+  let displayedKey;
   function refresh() {
     const current = window.IJSBAAN_HOURS.today(edition);
-    const key = current?.iso || '';
-    if (key === displayedDate) return;
-    displayedDate = key;
+    const key = current ? `${current.iso}|${current.text}` : '';
+    if (key === displayedKey) return;
+    displayedKey = key;
     notice.hidden = !current;
     if (!current) return;
     const date = notice.querySelector('[data-today-date]');
@@ -22,7 +22,7 @@
     note.hidden = !note.textContent;
   }
   refresh();
-  // Refresh when an open tab crosses midnight or returns from the background.
+  // Refresh when an open tab crosses midnight, reaches the overnight closing time or returns from the background.
   setInterval(refresh, 60_000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 })();

@@ -52,6 +52,9 @@
     button.addEventListener('click', () => show(index, true));
     picker.append(button); return button;
   });
+  const rangeLabel = times => times.length === 1
+    ? `Vanaf ${times[0].replace(':', '.')}`
+    : times.map(t => t.replace(':', '.')).join(' – ');
   function show(index, announce = false) {
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     caption.textContent = `${range(weeks[index])} · ${edition.place}`;
@@ -69,10 +72,20 @@
       const opening = document.createElement('td');
       const label = document.createElement('span');
       label.className = day.closed ? 'closed-label' : 'open-hours';
-      label.textContent = day.closed ? 'Gesloten' : day.times.length === 1
-        ? `Vanaf ${day.times[0].replace(':', '.')}`
-        : day.times.map(t => t.replace(':', '.')).join(' – ');
-      opening.append(label); row.append(weekday, when, opening); return row;
+      label.textContent = day.closed ? 'Gesloten' : day.until ? `Tot ${day.until.replace(':', '.')}` : rangeLabel(day.times);
+      opening.append(label);
+      if (day.overnight) {
+        const night = document.createElement('span');
+        night.className = 'open-hours';
+        night.textContent = rangeLabel(day.overnight);
+        opening.append(document.createElement('br'), night);
+      }
+      if (day.until) {
+        const after = document.createElement('small');
+        after.textContent = 'Daarna gesloten';
+        opening.append(after);
+      }
+      row.append(weekday, when, opening); return row;
     }));
     if (announce) announcement.textContent = `Openingstijden voor ${range(weeks[index])}, ${edition.season}.`;
   }
