@@ -30,6 +30,8 @@ window.IJSBAAN = {
         dayOff: ['10:00', '20:00']
       },
       location: 'Grasveld bij het gemeentehuis',
+      streetAddress: 'Burgemeester Lodderstraat 20',
+      postalCode: '4043 KM',
       status: 'current',
       sponsorForm: 'downloads/sponsorformulier-2026.pdf'
     },

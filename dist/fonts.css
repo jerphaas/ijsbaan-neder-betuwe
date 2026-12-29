@@ -1,0 +1,4 @@
+/* Variable Latin fonts. See assets/fonts-LICENSE.txt. */
+@font-face{font-family:'DM Sans';font-weight:100 1000;font-style:normal;font-display:swap;src:url(assets/dm-sans-latin-1bb6b63b6e.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:200 800;font-style:normal;font-display:swap;src:url(assets/manrope-latin-8f0d4877be.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-weight:400 700;font-style:normal;font-display:swap;src:url(assets/caveat-latin-64e0cfdfd2.woff2) format('woff2')}

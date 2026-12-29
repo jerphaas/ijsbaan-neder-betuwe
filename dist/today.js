@@ -3,6 +3,7 @@
   const notice = document.querySelector('[data-today-opening]');
   const edition = window.IJSBAAN.editions.find(item => item.id === window.IJSBAAN.activeEdition);
   if (!notice || !window.IJSBAAN_HOURS) return;
+  if (notice.dataset?.edition && notice.dataset.edition !== edition?.id) return;
   const party = document.querySelector('[data-new-year]');
   const nightEnd = party && Date.parse(party.querySelector('[data-night-end]').dateTime);
   let displayedKey;

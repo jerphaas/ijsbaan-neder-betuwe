@@ -27,8 +27,11 @@
     const shortDate = iso => formatDate(iso, { day: 'numeric', month: 'long' });
     setText('[data-date-heading]', edition.end ? `${shortDate(edition.start)} – ${shortDate(edition.end)}` : `Vanaf ${shortDate(edition.start)}`);
   }
+  const address = edition.streetAddress
+    ? `${edition.streetAddress}, ${edition.postalCode} ${edition.place}`
+    : `${edition.location}, ${edition.place}`;
   const map = document.getElementById('map-link');
-  map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${edition.location} ${edition.place}`)}`;
+  map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   const list = document.getElementById('edition-list');
   list.replaceChildren(...config.editions.map(item => {
     const row = document.createElement('article');
@@ -75,7 +78,7 @@
     if (!edition.start) return;
     const nextDay = new Date(`${edition.end || edition.start}T12:00:00Z`); nextDay.setUTCDate(nextDay.getUTCDate() + 1);
     const escape = value => value.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-    const content = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IJsbaan Neder-Betuwe//Wintereditie//NL', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:${edition.id}-start@ijsbaan-neder-betuwe`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`, `DTSTART;VALUE=DATE:${edition.start.replaceAll('-', '')}`, `DTEND;VALUE=DATE:${nextDay.toISOString().slice(0, 10).replaceAll('-', '')}`, `SUMMARY:${escape(`IJsbaan ${edition.place}`)}`, `LOCATION:${escape(`${edition.location}, ${edition.place}`)}`, 'DESCRIPTION:Bekijk de openingstijden en sluitingsdagen op de website.', 'URL:https://ijsbaannederbetuwe.nl/#openingstijden', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+    const content = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IJsbaan Neder-Betuwe//Wintereditie//NL', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:${edition.id}-start@ijsbaan-neder-betuwe`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`, `DTSTART;VALUE=DATE:${edition.start.replaceAll('-', '')}`, `DTEND;VALUE=DATE:${nextDay.toISOString().slice(0, 10).replaceAll('-', '')}`, `SUMMARY:${escape(`IJsbaan ${edition.place}`)}`, `LOCATION:${escape(address)}`, 'DESCRIPTION:Bekijk de openingstijden en sluitingsdagen op de website.', 'URL:https://ijsbaannederbetuwe.nl/#openingstijden', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
     const url = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' }));
     const link = document.createElement('a'); link.href = url; link.download = `ijsbaan-${edition.id}.ics`; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });

@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://ijsbaannederbetuwe.nl/</loc>
     <image:image><image:loc>https://ijsbaannederbetuwe.nl/assets/schaatsplezier-1100-a322448958.webp</image:loc></image:image>
     <image:image><image:loc>https://ijsbaannederbetuwe.nl/assets/samen-op-het-ijs-1280-4d24300cd1.webp</image:loc></image:image>
     <image:image><image:loc>https://ijsbaannederbetuwe.nl/assets/winter-op-de-baan-768-7155522677.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://ijsbaannederbetuwe.nl/openingstijden-opheusden-2026.html</loc></url>
+  <url>
+    <loc>https://ijsbaannederbetuwe.nl/video-ijsbaan-opheusden-2026.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/jdE7zPho5rs/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Schaatsen in Opheusden tijdens de kerstvakantie van 2026</video:title>
+      <video:description>SRC TV ging op maandagochtend langs bij de overdekte ijsbaan in Opheusden. Kijk mee hoe kinderen en volwassenen samen schaatsen in de kerstvakantie.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/jdE7zPho5rs</video:player_loc>
+      <video:publication_date>2026-12-28T16:46:28+01:00</video:publication_date>
+    </video:video>
   </url>
 </urlset>
