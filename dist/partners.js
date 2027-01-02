@@ -13,14 +13,14 @@
     const items = Array.from(track.children);
     if (!items.length) return;
     document.querySelector('.partner-strip').setAttribute('aria-label', 'Onze sponsors');
-    document.querySelector('.partner-strip-title .eyebrow').textContent = 'ONZE SPONSORS';
+    document.querySelector('.partner-strip-title .eyebrow').textContent = 'BEDANKT, SPONSORS!';
     track.id = 'partner-slider';
     track.setAttribute('aria-label', 'Alle sponsors in de slider');
     const carousel = document.createElement('div');
     carousel.className = 'partner-carousel';
     carousel.setAttribute('role', 'region');
     carousel.setAttribute('aria-roledescription', 'carrousel');
-    carousel.setAttribute('aria-label', 'Sponsors van deze editie');
+    carousel.setAttribute('aria-label', 'Sponsors van Opheusden 2026 / 2027');
     track.before(carousel);
     carousel.append(track);
     const controls = document.createElement('div');
@@ -106,6 +106,8 @@
       link.classList.add('partner-all-link');
       link.textContent = 'Alle ' + wall.children.length + ' sponsors bekijken ↓';
     }
+    const count = document.querySelector('.partner-count');
+    if (count) count.textContent = wall.children.length + ' sponsors maakten de ijsbaan in Opheusden mogelijk';
     setupSlider(wall);
   };
   if (document.querySelector('[data-partners-rendered]')) { setup(); return; }

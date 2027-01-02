@@ -1,6 +1,6 @@
 # IJsbaan Neder-Betuwe
 
-Publieke website voor IJsbaan Neder-Betuwe. Editie Opheusden 2026/2027, met Kesteren als volgende editie en een uitbreidbaar overzicht voor andere locaties.
+Publieke website voor IJsbaan Neder-Betuwe. Opheusden 2026/2027 is afgelopen. De organisatie onderzoekt Dodewaard voor 2027/2028. De openingsdatum en het rooster zijn nog niet bekend.
 
 Website: https://ijsbaannederbetuwe.nl/
 
@@ -65,7 +65,8 @@ De oorspronkelijke fotohero, indeling, lettertypen en teksten zijn bij de verhui
 
 Na een inhoudelijke wijziging: voer `node scripts/update_seo.mjs` en `python scripts/check_seo.py` uit vóór de commit. De titel, zoekomschrijving, deelvoorbeelden en gestructureerde gegevens gebruiken automatisch de actieve editie in `dist/edition.js`. Zowel publicatie naar de eigen hosting als GitHub Pages controleert deze gegevens vooraf.
 
-- `dist/edition.js`: actieve editie, datum, locatie en editieoverzicht. Voeg een object aan `editions` toe voor een nieuwe locatie.
+- In `dist/edition.js` bepaalt `activeEdition` de openbare sponsorlijst, bijbehorende logo’s en het archief. `applicationEdition` bepaalt de editie voor nieuwe sponsoraanvragen, inclusief de opgeslagen pakketgegevens en de bevestiging. Houd `neder-betuwe-2027` als stabiele sleutel wanneer de plaats bekend is. Genereer de catalogus na wijzigingen opnieuw.
+- De aftelklok en agendaherinnering gebruiken dezelfde lokale datum in `.ticket-date time`. Op 18 december 2027 is het één week voor de [kerstvakantie](https://www.rijksoverheid.nl/themas/onderwijs/schoolvakanties/kerstvakantie/kerstvakantie-2027). De klok kondigt geen opening aan. De openbare Facebookpagina van Ijsbaan Nederbetuwe is op 2 januari 2027 gecontroleerd via de paginatitel op https://www.facebook.com/174795972385344/.
 - `dist/index.html`: teksten, sponsorpakketten en algemene inhoud. Bij een jaarlijkse wissel ook editiegebonden copy, formulieren en metadata controleren.
 - `dist/styles.css`: vormgeving en responsive weergave.
 - `dist/winter-play.css`: speelse winterstijl met Caveat-handlettering, fotokaarten, kleuraccenten en compacte sponsortickets. De hoverbewegingen respecteren de voorkeur voor minder beweging.

@@ -4,6 +4,11 @@
     "place": "Opheusden",
     "season": "2026 / 2027"
   },
+  "applicationEdition": {
+    "id": "neder-betuwe-2027",
+    "place": "Neder-Betuwe",
+    "season": "2027 / 2028"
+  },
   "editions": [
     {
       "id": "opheusden-2026",
@@ -11,8 +16,8 @@
       "season": "2026 / 2027"
     },
     {
-      "id": "kesteren-2027",
-      "place": "Kesteren",
+      "id": "neder-betuwe-2027",
+      "place": "Neder-Betuwe",
       "season": "2027 / 2028"
     }
   ],

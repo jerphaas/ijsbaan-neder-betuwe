@@ -2,7 +2,7 @@
   'use strict';
   const primary = 'https://ijsbaannederbetuwe.nl';
   const config = window.IJSBAAN;
-  const edition = config.editions.find(item => item.id === config.activeEdition);
+  const edition = config.editions.find(item => item.id === config.applicationEdition);
   const dialog = document.getElementById('sponsor-dialog');
   const compareDialog = document.getElementById('compare-dialog');
   const form = document.getElementById('sponsor-form');

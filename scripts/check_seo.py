@@ -92,7 +92,7 @@ def check_page(file):
     assert schema['@context'] == 'https://schema.org'
     graph = schema['@graph']
     nodes = {item['@type']: item for item in graph}
-    main_type = {GUIDE:'Event', WATCH:'VideoObject'}.get(file,'Place')
+    main_type = {GUIDE:'Event', WATCH:'VideoObject'}.get(file,'Organization')
     expected = {'Organization','WebSite','WebPage',main_type}
     if file:
         expected.add('BreadcrumbList')
@@ -104,6 +104,9 @@ def check_page(file):
     assert nodes['WebPage']['description'] == meta('description')
     links = [a['href'] for t,a in elements if t == 'a' and 'href' in a]
     if not file:
+        assert 'De ijsbaan in Opheusden is gesloten' in meta('description')
+        assert 'Dodewaard' in meta('description') and 'Kesteren' not in meta('description')
+        assert 'data-today-opening' not in html and 'openingstijden volgen' in html
         assert GUIDE in links and WATCH in links and not any(t == 'iframe' for t,a in elements)
         assert 'Opheusden' in html.split('<h1',1)[1].split('</h1>',1)[0]
     elif file == GUIDE:
@@ -112,7 +115,8 @@ def check_page(file):
         assert event['startDate'] == '2026-12-11T19:00:00+01:00'
         assert event['endDate'] == '2027-01-02T14:00:00+01:00'
         assert event['offers']['price'] == 5 and event['offers']['priceCurrency'] == 'EUR'
-        assert 'Schaatsen lenen is gratis.' in html
+        assert 'Schaatsen lenen was gratis.' in html and 'Deze editie is afgelopen.' in html
+        assert event['offers']['validThrough'] == event['endDate']
         dates = [(date(2026,12,11) + timedelta(days=n)).isoformat() for n in range(23)]
         assert [a['datetime'] for t,a in elements if t == 'time' and 'datetime' in a] == dates
         hours = event['location']['openingHoursSpecification']
@@ -128,8 +132,8 @@ def check_page(file):
         assert video['embedUrl'] == 'https://www.youtube-nocookie.com/embed/jdE7zPho5rs'
         assert video['duration'] == 'PT1M45S' and video['uploadDate'] == '2026-12-28T16:46:28+01:00'
         assert video['thumbnailUrl'] == meta('og:image')
-    if file != WATCH:
-        venue = nodes['Event']['location'] if file else nodes['Place']
+    if file == GUIDE:
+        venue = nodes['Event']['location']
         address = venue['address']
         assert venue['hasMap'] in links
         assert 'Burgemeester Lodderstraat 20, 4043 KM Opheusden' in unquote(venue['hasMap'])

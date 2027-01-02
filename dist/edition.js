@@ -1,6 +1,8 @@
 // Eén centrale plek voor de actieve editie en toekomstige locaties.
 window.IJSBAAN = {
+  // Profielen en archief horen bij Opheusden. Nieuwe aanvragen gaan naar de volgende winter.
   activeEdition: 'opheusden-2026',
+  applicationEdition: 'neder-betuwe-2027',
   editions: [
     {
       id: 'opheusden-2026',
@@ -32,10 +34,10 @@ window.IJSBAAN = {
       location: 'Grasveld bij het gemeentehuis',
       streetAddress: 'Burgemeester Lodderstraat 20',
       postalCode: '4043 KM',
-      status: 'current',
+      status: 'past',
       sponsorForm: 'downloads/sponsorformulier-2026.pdf'
     },
-    { id: 'kesteren-2027', place: 'Kesteren', season: '2027 / 2028', start: null, end: null, location: null, status: 'next' }
+    { id: 'neder-betuwe-2027', place: 'Neder-Betuwe', season: '2027 / 2028', start: null, end: null, location: null, status: 'next' }
   ],
   contact: { name: 'Ton Keuken', email: 'tonkeuken@gmail.com', phone: '0653638778' },
   // Alleen expliciet genoemde voordelen: hogere bedragen erven niet automatisch alle eerdere extra's.

@@ -18,7 +18,7 @@ const base = JSON.parse(fs.readFileSync(path.join(root, 'deploy.json'), 'utf8'))
 const brand = 'IJsbaan Neder-Betuwe';
 const org = {
   '@type':'Organization', '@id':`${base}#organisatie`, name:brand, url:base,
-  description:'Een winterse ijsbaan voor kinderen en families in Neder-Betuwe, met wisselende edities in Opheusden en Kesteren.',
+  description:'Een winterse ijsbaan voor kinderen en families in Neder-Betuwe, mede mogelijk gemaakt door lokale sponsors en vrijwilligers.',
   logo:{'@type':'ImageObject',url:`${base}assets/logo-ijsbaan.jpg`,width:1280,height:640},
   email:config.contact.email, telephone:`+31${config.contact.phone.slice(1)}`,
   areaServed:{'@type':'AdministrativeArea',name:'Neder-Betuwe'},
@@ -33,7 +33,7 @@ const cover = {'@type':'ImageObject', url:`${base}assets/schaatsplezier.jpg`, wi
 function metadata({url, title, description, image=cover, entity, extra=[], crumb}) {
   const page = {'@type':'WebPage','@id':`${url}#webpagina`, url, name:title, description, inLanguage:'nl-NL',
     isPartOf:{'@id':site['@id']}, primaryImageOfPage:image, mainEntity:{'@id':entity['@id']}};
-  const graph = [org, site, page, entity, ...extra];
+  const graph = [org, site, page, ...(entity === org ? [] : [entity]), ...extra];
   if (crumb) {
     page.breadcrumb = {'@id':`${url}#kruimelpad`};
     graph.push({'@type':'BreadcrumbList', ...page.breadcrumb, itemListElement:[
@@ -70,13 +70,13 @@ function metadata({url, title, description, image=cover, entity, extra=[], crumb
 const original = read('index.html');
 const marker = /<!-- SEO:START[\s\S]*?<!-- SEO:END -->/;
 if (!marker.test(original)) throw new Error('SEO markers ontbreken.');
-const {guide,watch,venue,period,video} = editionPages({
+const {guide,watch,video} = editionPages({
   edition, hours:context.window.IJSBAAN_HOURS, base, brand, metadata, cover
 });
 const home = metadata({
-  url:base, title:`IJsbaan ${edition.place} ${edition.season.replaceAll(' ','')} | ${brand}`,
-  description:`Overdekt schaatsen in ${edition.place} ${period}. Een schaatsmunt kost € 5. Schaatsen leen je gratis. Bekijk de openingstijden en route.`,
-  entity:venue
+  url:base, title:'IJsbaan Neder-Betuwe | Bedankt, Opheusden! Op naar 2027/2028',
+  description:'De ijsbaan in Opheusden is gesloten. Bekijk onze sponsors en de terugblik. Volg de plannen voor een mogelijke editie in Dodewaard of meld je aan als sponsor.',
+  entity:org
 });
 const html = original.replace(marker, () => home);
 const photos = [...html.matchAll(/<img\b[^>]*src="(assets\/(?:schaatsplezier|samen-op-het-ijs|winter-op-de-baan)[^"]+)"/g)].map(match=>match[1]);

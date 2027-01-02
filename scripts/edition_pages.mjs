@@ -53,13 +53,13 @@ export function editionPages({edition, hours, base, brand, metadata, cover}) {
   });
   const event = {
     '@type':'Event','@id':`${guideUrl}#evenement`, url:guideUrl, name:`${rink} ${season}`,
-    description:`Overdekt schaatsen op het grasveld voor het gemeentehuis in ${edition.place}. Een schaatsmunt kost € 5 en schaatsen lenen is gratis. Handschoenen zijn verplicht.`,
+    description:`Overdekt schaatsen op het grasveld voor het gemeentehuis in ${edition.place}. Een schaatsmunt kostte € 5 en schaatsen lenen was gratis. Handschoenen waren verplicht.`,
     startDate:`${edition.start}T${days[0].times[0]}:00+01:00`,
     endDate:`${edition.end}T${days.at(-1).times[1]}:00+01:00`,
-    eventStatus:'https://schema.org/EventScheduled', eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
+    eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',
     image:[cover.url,`${base}assets/samen-op-het-ijs.jpg`], location:{...venue, openingHoursSpecification},
     organizer:{'@type':'Organization', name:'Stichting Evenementen Opheusden'},
-    offers:{'@type':'Offer', name:'Schaatsmunt met gratis leenschaatsen', price:5, priceCurrency:'EUR',
+    offers:{'@type':'Offer', name:'Schaatsmunt met gratis leenschaatsen', validThrough:'2027-01-02T14:00:00+01:00', price:5, priceCurrency:'EUR',
       availableAtOrFrom:{'@id':venue['@id']}}
   };
   const id = 'jdE7zPho5rs';
@@ -73,7 +73,7 @@ export function editionPages({edition, hours, base, brand, metadata, cover}) {
     contentLocation:venue, about:{'@id':event['@id']}
   };
 
-  function layout(data, body, scripts='') {
+  function layout(data, body) {
     return `<!doctype html>
 <html lang="nl">
 <head>
@@ -84,7 +84,7 @@ export function editionPages({edition, hours, base, brand, metadata, cover}) {
   ${metadata(data)}
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="edition-pages.css">${scripts}
+  <link rel="stylesheet" href="edition-pages.css">
 </head>
 <body>
   <a class="skip" href="#inhoud">Ga naar de inhoud</a>
@@ -105,25 +105,25 @@ export function editionPages({edition, hours, base, brand, metadata, cover}) {
   }
 
   guide.html = layout({
-    url:guideUrl, title:`Openingstijden en prijzen ${rink} ${season}`,
-    description:`Wanneer is de ijsbaan in ${edition.place} open? Bekijk de tijden per dag, ook met Oud en Nieuw. Een schaatsmunt kost € 5 inclusief leenschaatsen. Plan je route.`,
+    url:guideUrl, title:`Archief | Openingstijden en prijzen ${rink} ${season}`,
+    description:'De ijsbaan in Opheusden is op 2 januari 2027 gesloten. Bekijk het rooster, de schaatsmunten en het programma van de winter van 2026/2027.',
     entity:event, crumb:'Openingstijden en prijzen'
   }, `
     <section class="lead">
       <div>
-        <p class="label">${rink} · ${season}</p>
+        <p class="label">Archief · ${rink} · ${season}</p>
         <h1>Openingstijden <br>en prijzen</h1>
-        <p>Overdekt schaatsen in ${edition.place} ${period}, op het grasveld voor het gemeentehuis.</p>
-        <p class="today" data-today-opening data-edition="${edition.id}" hidden><span data-nosnippet><time data-today-date></time> <strong data-today-text></strong><small data-today-note hidden></small></span></p>
+        <p><strong>Deze editie is afgelopen.</strong> We schaatsten in ${edition.place} ${period}, op het grasveld voor het gemeentehuis.</p>
+        <p><a class="button" href="./#bezoek">Volg de volgende editie →</a></p>
         <div class="shortcuts"><a href="#rooster">Alle tijden</a><a href="#dag-2026-12-31">Oud en Nieuw</a><a href="#route">Route</a></div>
       </div>
       <img src="assets/samen-op-het-ijs-640-c3888d4a09.webp" alt="Schaatsers op de overdekte baan onder de feestverlichting" width="640" height="360" fetchpriority="high">
     </section>
     <div class="columns">
       <aside>
-        <h2>Wat kost schaatsen?</h2>
-        <p>Een schaatsmunt kost <strong>€ 5</strong>. Je koopt de munt op de baan en mag tot het einde van de publieksuren schaatsen.</p>
-        <p><strong>Schaatsen lenen is gratis.</strong> Neem zelf handschoenen mee. Die zijn verplicht op het ijs.</p>
+        <h2>Wat kostte schaatsen?</h2>
+        <p>Een schaatsmunt kostte <strong>€ 5</strong>. Je kocht de munt op de baan en mocht tot het einde van de publieksuren schaatsen.</p>
+        <p><strong>Schaatsen lenen was gratis.</strong> Handschoenen waren verplicht op het ijs.</p>
         <h2 id="route">Adres en route</h2>
         <p>${esc(edition.location)}<br>${esc(edition.streetAddress)}<br>${esc(edition.postalCode)} ${esc(edition.place)}</p>
         <a class="button" href="${esc(map)}">Open in Google Maps <span aria-hidden="true">↗</span></a>
@@ -131,7 +131,7 @@ export function editionPages({edition, hours, base, brand, metadata, cover}) {
         <p><a href="./#programma">Activiteiten op de ijsbaan</a></p>
       </aside>
       <section>
-        <h2 id="rooster">Wanneer kun je het ijs op?</h2>
+        <h2 id="rooster">Rooster van de afgelopen editie</h2>
         <table>
           <caption>Alle publieksuren van ${rink} ${season}</caption>
           <thead><tr><th scope="col">Datum</th><th scope="col">Open (uur)</th></tr></thead>
@@ -141,10 +141,7 @@ ${days.map(scheduleRow).join('\n')}
         </table>
       </section>
     </div>
-    <p class="credit">Een initiatief in samenwerking met Stichting Evenementen Opheusden en Ondernemers Vereniging Opheusden.</p>`, `
-  <script defer src="edition.js"></script>
-  <script defer src="opening-hours.js"></script>
-  <script defer src="today.js" blocking="render"></script>`);
+    <p class="credit">Een initiatief in samenwerking met Stichting Evenementen Opheusden en Ondernemers Vereniging Opheusden.</p>`);
 
   watch.html = layout({
     url:videoUrl, title:`Video van ${rink} in de kerstvakantie 2026 | SRC TV`,
@@ -157,7 +154,8 @@ ${days.map(scheduleRow).join('\n')}
       <iframe src="${video.embedUrl}" title="${esc(video.name)} – SRC TV" width="960" height="540" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       <p>${esc(video.description)}</p>
       <p><a href="https://www.youtube.com/watch?v=${id}">Bekijk de reportage van SRC TV op YouTube</a></p>
-      <a class="button" href="${guide.file}">Openingstijden, prijzen en route <span aria-hidden="true">→</span></a>
+      <a class="button" href="${guide.file}">Archief van Opheusden 2026/2027 <span aria-hidden="true">→</span></a>
+      <p><a href="./#bezoek">Volg de plannen voor de volgende winter</a></p>
     </article>`);
   return {guide,watch,venue,period,video};
 }

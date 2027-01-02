@@ -1,54 +1,5 @@
 (() => {
   'use strict';
-  const config = window.IJSBAAN;
-  const edition = config.editions.find(item => item.id === config.activeEdition);
-  if (!edition) throw new Error('De actieve editie ontbreekt.');
-  function icon(name) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'icon');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', `assets/icons.svg#${name}`);
-    svg.append(use);
-    return svg;
-  }
-  const formatDate = (iso, options = { day: 'numeric', month: 'long', year: 'numeric' }) =>
-    new Intl.DateTimeFormat('nl-NL', { ...options, timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
-  const setText = (selector, value) => document.querySelectorAll(selector).forEach(el => { el.textContent = value; });
-  setText('[data-place]', edition.place);
-  setText('[data-venue]', `${edition.location}, ${edition.place}`);
-  setText('[data-location]', edition.location);
-  setText('[data-season]', `Winter ${edition.season}`);
-  setText('[data-schedule-season]', edition.season);
-  if (edition.start) {
-    setText('[data-date]', edition.end ? `${formatDate(edition.start)} – ${formatDate(edition.end)}` : `Vanaf ${formatDate(edition.start)}`);
-    const shortDate = iso => formatDate(iso, { day: 'numeric', month: 'long' });
-    setText('[data-date-heading]', edition.end ? `${shortDate(edition.start)} – ${shortDate(edition.end)}` : `Vanaf ${shortDate(edition.start)}`);
-  }
-  const address = edition.streetAddress
-    ? `${edition.streetAddress}, ${edition.postalCode} ${edition.place}`
-    : `${edition.location}, ${edition.place}`;
-  const map = document.getElementById('map-link');
-  map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-  const list = document.getElementById('edition-list');
-  list.replaceChildren(...config.editions.map(item => {
-    const row = document.createElement('article');
-    row.className = `edition-item${item.id === edition.id ? ' current' : ''}`;
-    const years = document.createElement('div'); years.className = 'edition-year';
-    const [year, nextYear] = item.season.split(' / ');
-    years.append(document.createTextNode(`${year} `));
-    if (nextYear) { const span = document.createElement('span'); span.textContent = `/ ${nextYear}`; years.append(span); }
-    const name = document.createElement('h3'); name.textContent = item.place;
-    const status = document.createElement('span'); status.className = 'edition-status';
-    status.textContent = item.id === edition.id ? 'DEZE WINTER' : item.status === 'next' ? 'VOLGENDE EDITIE' : 'BINNENKORT MEER';
-    const action = document.createElement(item.id === edition.id ? 'a' : 'span');
-    if (item.id === edition.id) { action.href = '#bezoek'; action.setAttribute('aria-label', `Bekijk de editie ${item.place}`); action.append(icon('arrow-up-right')); }
-    else { action.className = 'edition-symbol'; action.setAttribute('aria-hidden', 'true'); action.append(icon('snowflake')); }
-    row.append(years, name, status, action); return row;
-  }));
-
   const menuButton = document.querySelector('.menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   function closeMenu() { mobileNav.hidden = true; menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Menu openen'); }
@@ -74,12 +25,67 @@
     player.focus({ preventScroll: true });
   });
 
-  document.getElementById('calendar-download').addEventListener('click', () => {
-    if (!edition.start) return;
-    const nextDay = new Date(`${edition.end || edition.start}T12:00:00Z`); nextDay.setUTCDate(nextDay.getUTCDate() + 1);
-    const escape = value => value.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
-    const content = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IJsbaan Neder-Betuwe//Wintereditie//NL', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:${edition.id}-start@ijsbaan-neder-betuwe`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')}`, `DTSTART;VALUE=DATE:${edition.start.replaceAll('-', '')}`, `DTEND;VALUE=DATE:${nextDay.toISOString().slice(0, 10).replaceAll('-', '')}`, `SUMMARY:${escape(`IJsbaan ${edition.place}`)}`, `LOCATION:${escape(address)}`, 'DESCRIPTION:Bekijk de openingstijden en sluitingsdagen op de website.', 'URL:https://ijsbaannederbetuwe.nl/#openingstijden', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
-    const url = URL.createObjectURL(new Blob([content], { type: 'text/calendar;charset=utf-8' }));
-    const link = document.createElement('a'); link.href = url; link.download = `ijsbaan-${edition.id}.ics`; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // Eén week vóór de kerstvakantie. De herinnering is geen bevestigde opening.
+  const ticket = document.querySelector('.winter-ticket');
+  if (!ticket) return;
+  const target = ticket.querySelector('time').dateTime;
+  const deadline = Date.parse(target);
+  const clock = ticket.querySelector('[role="timer"]');
+  const reminder = ticket.querySelector('#calendar-download');
+  const fields = [...clock.querySelectorAll('[data-unit]')];
+  const singular = { days:'dag', hours:'uur', minutes:'minuut', seconds:'seconde' };
+  const plural = { days:'dagen', hours:'uur', minutes:'minuten', seconds:'seconden' };
+  let timer;
+  function tick() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const remaining = deadline - Date.now();
+    if (!(remaining > 0)) {
+      clock.hidden = reminder.hidden = true;
+      ticket.querySelector('#countdown-title').textContent = 'Winter in de Betuwe';
+      ticket.querySelector('.ticket-date').textContent = 'Volg de ijsbaan op Facebook voor het laatste nieuws.';
+      return;
+    }
+    const seconds = Math.ceil(remaining / 1000);
+    const values = {
+      days: Math.floor(seconds / 86400), hours: Math.floor(seconds / 3600) % 24,
+      minutes: Math.floor(seconds / 60) % 60, seconds: seconds % 60
+    };
+    for (const field of fields) {
+      const unit = field.dataset.unit;
+      const number = values[unit];
+      const text = String(number).padStart(2, '0');
+      if (field.textContent === text) continue;
+      field.textContent = text;
+      field.nextSibling.textContent = (number === 1 ? singular : plural)[unit];
+    }
+    clock.hidden = reminder.hidden = false;
+    timer = setTimeout(tick, remaining % 1000 || 1000);
+  }
+  tick();
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', tick);
+
+  reminder.addEventListener('click', () => {
+    const day = target.slice(0, 10).replaceAll('-', '');
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const content = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IJsbaan Neder-Betuwe//Herinnering//NL',
+      'BEGIN:VEVENT', 'UID:nieuws-' + day + '@ijsbaannederbetuwe.nl', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + day, 'SUMMARY:Bekijk het nieuws van IJsbaan Neder-Betuwe',
+      'DESCRIPTION:Bekijk de plannen op https://ijsbaannederbetuwe.nl/#bezoek',
+      'URL:https://ijsbaannederbetuwe.nl/#bezoek', 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT10H',
+      'DESCRIPTION:Bekijk het nieuws van IJsbaan Neder-Betuwe', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR', ''
+    ].join('\r\n');
+    const url = URL.createObjectURL(new Blob([content], {type:'text/calendar;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'ijsbaan-herinnering-' + day + '.ics';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 })();

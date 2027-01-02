@@ -1,0 +1,91 @@
+/* Afsluiting van Opheusden en de vooruitblik op de volgende winter. */
+.hero{height:auto;min-height:clamp(620px,78svh,770px);max-height:none;display:flex;flex-direction:column}
+.hero-content{padding-block:clamp(48px,6vh,85px) 72px}
+.hero h1{font-size:clamp(82px,8.2vw,118px)}
+.hero h1>.hero-title-last{font-size:.67em;padding-bottom:.12em}
+.hero-description{max-width:455px;text-wrap:pretty}
+.hero-description,.follow-winter{text-shadow:0 1px 5px #04231f80}
+.ticker>div{min-width:0;gap:14px;font-size:clamp(20px,2.1vw,28px)}
+.hero-bottom{position:relative;bottom:auto;margin-top:auto;padding-block:21px 26px}
+.winter-stamp>span{font-size:13px;font-weight:800;letter-spacing:.14em}
+.farewell-actions,.next-actions{display:flex;align-items:center;gap:15px 25px;flex-wrap:wrap;margin-top:27px}
+.farewell-actions .button,.next-actions .button{margin:0;gap:12px;padding:16px 21px}
+.follow-winter{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding-block:9px;border-bottom:1px solid #fff9}
+.follow-winter:hover{color:var(--peach)}
+.follow-winter .icon,.farewell-actions .icon{width:18px;height:18px}
+.farewell-actions .icon{stroke-width:2}
+.next-winter{background:linear-gradient(120deg,#f3f8f2,#e3f2f3);overflow:hidden}
+.next-layout{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:7%;padding-block:clamp(68px,7vw,100px)}
+.next-copy h2{margin-bottom:26px}
+.next-copy>p:not(.eyebrow){max-width:480px;font-size:17px;line-height:1.6;color:#415f55;text-wrap:pretty}
+.next-copy strong{color:var(--green)}
+.next-copy p+p{margin-top:12px}
+.winter-ticket{position:relative;isolation:isolate;text-align:center;rotate:2deg;border-radius:22px;background:#fffdf6;
+  padding-top:clamp(25px,3vw,48px);box-shadow:0 6px 0 #1549350d,0 24px 40px -17px #164c3a36}
+.winter-ticket:before{content:"";position:absolute;inset:8px;z-index:-1;border:1px solid #d5dac6;border-radius:16px}
+.winter-ticket:after{content:"";position:absolute;background:#ffc58ccd;width:25%;height:28px;top:-12px;left:37.5%;rotate:-6deg}
+.ticket-title{display:flex;align-items:center;justify-content:center;gap:16px;font-size:clamp(36px,3.8vw,60px);line-height:1.15;color:var(--green)}
+.ticket-title .icon{color:#c36324;width:.58em;height:.58em}
+.winter-clock:not([hidden]){display:grid;grid-template-columns:1.16fr repeat(3,1fr);margin:24px 6% 20px;align-items:end}
+.winter-clock span{position:relative;font-size:clamp(12px,1vw,15px);font-weight:600;color:#496556}
+.winter-clock span+span{border-left:1px dashed #b6cabc}
+.winter-clock b{display:block;color:var(--green-deep);font:800 clamp(38px,4vw,60px)/1.07 var(--heading);font-variant-numeric:tabular-nums;letter-spacing:-.05em;margin-bottom:6px}
+.ticket-date{font-size:15px;padding:0 20px 24px;color:#496556}
+.ticket-date time{font-weight:800;color:var(--green-deep);font-size:18px}
+.ticket-stub:has(button:not([hidden])){border-top:2px dashed #bccaba;padding:17px 18px 22px;background:#e8eddb7a;border-radius:0 0 22px 22px}
+.ticket-stub button:not([hidden]){display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--green);background:transparent;border:0;padding:5px;text-decoration:underline;text-underline-offset:4px}
+.ticket-stub button:hover{color:#a8491c}
+.ticket-stub .icon{width:19px;height:19px;flex:none}
+.partners-heading h2{font-size:clamp(40px,4.2vw,62px)}
+.partner-count{font-size:14px;font-weight:700;color:var(--green)}
+#opheusden .section-heading .text-link{margin-top:12px;display:table}
+@media(min-width:951px) and (max-width:1120px){
+  .desktop-nav{gap:17px;font-size:13px}
+}
+@media(max-width:950px){
+  .mobile-nav{max-height:calc(100dvh - 78px);overflow-y:auto}
+  .next-layout{grid-template-columns:1fr 1fr;gap:4%}
+  .next-copy>p:not(.eyebrow){font-size:16px}
+  .next-actions{gap:18px}
+  .hero-content{padding-bottom:85px}
+}
+@media(max-width:800px){
+  .hero-photo{width:118%;object-position:50% 40%}
+  .hero-shade{background:linear-gradient(90deg,#042c25e6,#052e2666 62%,transparent),linear-gradient(0deg,#052e26e8,transparent 70%)}
+  .hero-description{max-width:370px}
+  .next-layout{grid-template-columns:1fr;gap:50px;max-width:560px;padding-block:55px 69px}
+  .winter-clock b{font-size:clamp(30px,10vw,54px)}
+  .winter-ticket{rotate:1deg}
+  .winter-stamp{display:none}
+}
+@media(max-width:640px){
+  .hero-photo{width:135%;object-position:min(0px,calc(50% + 10vw)) center}
+  .hero-shade{background:linear-gradient(90deg,#082d28dc,#052e2655 65%,transparent),linear-gradient(0deg,#052e26f0,#052e2677 50%,transparent 66%)}
+  .ticker>div{font-size:21px;gap:10px}
+  .hero{min-height:610px}
+  .hero h1{font-size:clamp(52px,16.9vw,85px)}
+  .hero h1>.hero-title-last{font-size:.70em}
+  .hero-content{padding-block:50px 68px}
+  .hero-description{max-width:325px;line-height:1.55;margin-top:18px}
+  .hero-bottom{padding-block:17px 22px}
+  .hero .snow-toggle{bottom:109px}
+  .farewell-actions{align-items:flex-start;flex-direction:column;gap:6px;margin-top:22px}
+  .farewell-actions .button{margin-top:0;gap:12px}
+  .follow-winter{font-size:14px}
+  .next-actions{gap:14px;margin-top:19px}
+  .next-actions .button{font-size:14px;padding:14px;gap:7px}
+  .next-actions .text-link{font-size:14px;gap:6px}
+  .next-layout{gap:38px;padding-top:34px}
+  .next-copy .eyebrow{margin-bottom:16px}
+  .next-copy h2{margin-bottom:19px}
+  .winter-clock:not([hidden]){margin:18px 4.5%}
+  .winter-clock span{font-size:11px}
+  .ticket-date,.ticket-stub button:not([hidden]){font-size:14px}
+  .ticket-date time{font-size:16px}
+  .ticket-stub .icon{width:16px;height:16px}
+  .partners-heading h2{font-size:38px}
+}
+@media(max-width:380px){
+  .hero-photo{object-position:calc(50% + 11vw) center}
+  .hero-description{font-size:15px;max-width:260px}
+}

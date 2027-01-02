@@ -116,7 +116,7 @@ function sponsor_route(): void {
         return;
     }
     if (empty($config['enabled'])) sponsor_fail('Het aanvraagformulier wordt klaargemaakt. Neem intussen contact op met Ton.', 503);
-    if ($method === 'GET') sponsor_json(['ok' => true, 'token' => sponsor_token(), 'edition' => sponsor_catalog()['edition']['id']]);
+    if ($method === 'GET') sponsor_json(['ok' => true, 'token' => sponsor_token(), 'edition' => sponsor_catalog()['applicationEdition']['id']]);
     if ($method !== 'POST') { header('Allow: GET, POST'); sponsor_fail('Deze methode is niet beschikbaar.', 405); }
     if (($_SERVER['HTTP_ORIGIN'] ?? '') !== $config['site_url']) sponsor_fail('Open het formulier op de website en probeer opnieuw.', 403);
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 3 * 1024 * 1024) sponsor_fail('De aanvraag is te groot. Kies een logo van maximaal 2 MB.', 413);
@@ -132,7 +132,7 @@ function sponsor_route(): void {
     if (!$isTest) sponsor_rate_limit($db, $_SERVER['REMOTE_ADDR'] ?? 'unknown', 20, 'ip');
     $catalog = sponsor_catalog();
     $amount = sponsor_text('package', 10);
-    if (!isset($catalog['packages'][$amount]) || ($_POST['edition'] ?? '') !== $catalog['edition']['id']) sponsor_fail('Kies een pakket uit de huidige editie.', 422, ['package' => 'Kies een geldig sponsorpakket.']);
+    if (!isset($catalog['packages'][$amount]) || ($_POST['edition'] ?? '') !== $catalog['applicationEdition']['id']) sponsor_fail('Vernieuw de pagina en kies een pakket voor de volgende editie.', 422, ['package' => 'Kies een geldig sponsorpakket.']);
     $company = sponsor_text('company', 160);
     $name = sponsor_text('contact', 160);
     $email = sponsor_text('email', 254);
@@ -146,7 +146,7 @@ function sponsor_route(): void {
     try {
         $db->beginTransaction();
         $q = $db->prepare('INSERT INTO sponsor_applications (reference, submission_hash, created_at, edition_id, package_amount, snapshot_json, company, contact_name, email, phone, notes, logo_file, is_test) VALUES (?, ?, UTC_TIMESTAMP(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-        $q->execute(['IJS-' . gmdate('ymd') . '-' . strtoupper(bin2hex(random_bytes(4))), $hash, $catalog['edition']['id'], (int)$amount, json_encode(['edition' => $catalog['edition'], 'package' => $catalog['packages'][$amount]], JSON_UNESCAPED_UNICODE), $company, $name, $email, $phone, $notes, $logo, $isTest ? 1 : 0]);
+        $q->execute(['IJS-' . gmdate('ymd') . '-' . strtoupper(bin2hex(random_bytes(4))), $hash, $catalog['applicationEdition']['id'], (int)$amount, json_encode(['edition' => $catalog['applicationEdition'], 'package' => $catalog['packages'][$amount]], JSON_UNESCAPED_UNICODE), $company, $name, $email, $phone, $notes, $logo, $isTest ? 1 : 0]);
         $id = (int)$db->lastInsertId();
         $q = $db->prepare('INSERT INTO sponsor_mail (application_id, recipient_kind) VALUES (?, ?), (?, ?)');
         $q->execute([$id, 'organizer', $id, 'sponsor']);
